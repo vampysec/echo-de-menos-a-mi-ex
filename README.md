@@ -4,14 +4,11 @@ Directorio de herramientas online **100% gratuitas** de ciberseguridad ética, p
 
 ## Qué hay aquí
 
-- **48 herramientas** en 6 categorías:
-  - 🔍 Reconocimiento y OSINT
-  - 🌐 Escaneo Web
-  - 📡 Red y DNS
-  - 🦠 Análisis de Malware y URLs
-  - 🔑 Datos, Hashes y Contraseñas
-  - 🎓 Aprendizaje y CTF
-- **Buscador en vivo** y filtros por categoría.
+- **49 herramientas** en 3 equipos:
+  - 🔴 Red Team — Ataque
+  - 🔵 Blue Team — Defensa
+  - 🟣 Purple Team — Los dos lados (la pueden usar los tres equipos)
+- **Buscador en vivo** y filtros por equipo.
 - **$0 de paga:** ninguna herramienta cuesta. Las marcadas con "Cuenta gratis" solo piden crear una cuenta, sin pagar nada.
 - **100% responsive:** se ve bien en celular, tablet y computadora.
 
