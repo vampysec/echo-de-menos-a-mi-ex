@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Extraño a mi ex — Herramientas online gratuitas de ciberseguridad ética: Red Team, Blue Team y Purple Team. Solo para fines educativos.">
+    <meta name="description" content="Extraño a mi ex — Herramientas online gratuitas de ciberseguridad ética: Red Team, Blue Team, Purple Team y aprendizaje con CTF. Solo para fines educativos.">
     <title>Extraño a mi ex | Herramientas Online Gratuitas</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='18' y='72' font-size='60'%3E%E2%9D%A4%EF%B8%8F%E2%80%8D%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -353,11 +353,11 @@
 <div class="hero">
     <span class="bat">❤️‍🔥</span>
     <h1>Herramientas Online Gratuitas</h1>
-    <p>Todo el arsenal que necesitas para aprender hacking ético, sin instalar nada y sin pagar un peso. Red Team, Blue Team y Purple Team, en un solo lugar.</p>
+    <p>Todo el arsenal que necesitas para aprender hacking ético, sin instalar nada y sin pagar un peso. Red Team, Blue Team, Purple Team y aprendizaje con CTF, en un solo lugar.</p>
 
     <div class="stats">
-        <div class="stat"><b id="stat-tools">49</b><span>Herramientas</span></div>
-        <div class="stat"><b>3</b><span>Equipos</span></div>
+        <div class="stat"><b id="stat-tools">55</b><span>Herramientas</span></div>
+        <div class="stat"><b>4</b><span>Secciones</span></div>
         <div class="stat free"><b>100%</b><span>Gratuitas</span></div>
         <div class="stat free"><b>$0</b><span>De paga: ninguna</span></div>
     </div>
@@ -406,10 +406,7 @@ const tools = [
     { name: "SQL Injection Tester", desc: "Pruebas automáticas de SQL Injection contra un sitio web.", url: "https://pentest-tools.com/website-vulnerability-scanning/sql-injection-scanner-online", icon: "fa-database", cat: "red", login: false },
     { name: "Exploit-DB", desc: "La base de datos pública de exploits y vulnerabilidades más conocida.", url: "https://www.exploit-db.com/", icon: "fa-bomb", cat: "red", login: false },
     { name: "CrackStation", desc: "Busca hashes en su base de datos gigante y descubre la contraseña.", url: "https://crackstation.net/", icon: "fa-key", cat: "red", login: false },
-    { name: "Hack The Box", desc: "Máquinas y retos de nivel real para poner a prueba lo que sabes.", url: "https://www.hackthebox.com/", icon: "fa-cube", cat: "red", login: true },
-    { name: "PortSwigger Academy", desc: "Laboratorios gratuitos de seguridad web: SQLi, XSS, CSRF y más.", url: "https://portswigger.net/web-security", icon: "fa-laptop-code", cat: "red", login: false },
-    { name: "OverTheWire", desc: "Wargames clásicos para practicar Linux, redes y explotación paso a paso.", url: "https://overthewire.org/wargames/", icon: "fa-gamepad", cat: "red", login: false },
-    { name: "pwn.college", desc: "Curso universitario gratuito de explotación binaria y pwn, con práctica.", url: "https://pwn.college/", icon: "fa-school", cat: "red", login: false },
+    { name: "BuiltWith", desc: "Descubre con qué tecnología está hecho un sitio web.", url: "https://builtwith.com/", icon: "fa-code", cat: "red", login: false },
 
     // ---- BLUE TEAM — DEFENSA ----
     { name: "SSL Labs", desc: "El análisis más completo de la configuración SSL/TLS de un sitio web.", url: "https://www.ssllabs.com/ssltest/", icon: "fa-lock", cat: "blue", login: false },
@@ -434,6 +431,8 @@ const tools = [
     { name: "Have I Been Pwned", desc: "¿Tu correo apareció en alguna filtración de datos? Revísalo aquí.", url: "https://haveibeenpwned.com/", icon: "fa-eye", cat: "blue", login: false },
     { name: "Mozilla Monitor", desc: "Te avisa si tu correo aparece en filtraciones nuevas, gratis.", url: "https://monitor.mozilla.org/", icon: "fa-bell", cat: "blue", login: true },
     { name: "IntelX", desc: "Buscador de filtraciones, correos, dominios y datos expuestos en la red.", url: "https://intelx.io/", icon: "fa-database", cat: "blue", login: true },
+    { name: "PhishTank", desc: "Verifica si un enlace es phishing reportado por la comunidad.", url: "https://phishtank.org/", icon: "fa-fish", cat: "blue", login: false },
+    { name: "Talos Intelligence", desc: "Reputación de IPs, dominios y URLs según Cisco Talos.", url: "https://talosintelligence.com/", icon: "fa-shield-virus", cat: "blue", login: false },
 
     // ---- PURPLE TEAM — LOS DOS LADOS ----
     { name: "Shodan", desc: "El buscador de internet: encuentra cámaras, servidores y dispositivos expuestos.", url: "https://www.shodan.io/", icon: "fa-radar", cat: "purple", shared: true, login: true },
@@ -445,18 +444,28 @@ const tools = [
     { name: "HackerTarget", desc: "Nmap, ping, traceroute, WHOIS y más herramientas de red online.", url: "https://hackertarget.com/", icon: "fa-terminal", cat: "purple", shared: true, login: false },
     { name: "CyberChef", desc: "La navaja suiza: codifica, decodifica, hashea y analiza datos de todo tipo.", url: "https://gchq.github.io/CyberChef/", icon: "fa-wand-magic-sparkles", cat: "purple", shared: true, login: false },
     { name: "JWT.io", desc: "Decodifica y verifica tokens JWT al instante, sin instalar nada.", url: "https://jwt.io/", icon: "fa-fingerprint", cat: "purple", shared: true, login: false },
-    { name: "TryHackMe", desc: "Aprendizaje práctico guiado, el mejor lugar para empezar desde cero.", url: "https://tryhackme.com/", icon: "fa-graduation-cap", cat: "purple", shared: true, login: true },
-    { name: "PicoCTF", desc: "La competencia CTF para aprender jugando, con retos de todos los niveles.", url: "https://picoctf.org/", icon: "fa-flag", cat: "purple", shared: true, login: false },
-    { name: "Root Me", desc: "Cientos de retos de hacking y CTF, con comunidad activa en español.", url: "https://www.root-me.org/", icon: "fa-trophy", cat: "purple", shared: true, login: true },
-    { name: "CryptoHack", desc: "Aprende criptografía resolviendo retos, de lo básico a lo avanzado.", url: "https://cryptohack.org/", icon: "fa-lock-open", cat: "purple", shared: true, login: false },
     { name: "MITRE ATT&CK Navigator", desc: "El mapa de técnicas de ataque: marca las que ves y arma detecciones como un analista SOC.", url: "https://mitre-attack.github.io/attack-navigator/", icon: "fa-layer-group", cat: "purple", shared: true, login: false },
+    { name: "Wayback Machine", desc: "La máquina del tiempo de internet: ve cómo se veía cualquier sitio en el pasado.", url: "https://web.archive.org/", icon: "fa-clock-rotate-left", cat: "purple", shared: true, login: false },
+    { name: "SecurityTrails", desc: "Inteligencia de dominios: DNS, subdominios e historial de cualquier sitio.", url: "https://securitytrails.com/", icon: "fa-timeline", cat: "purple", shared: true, login: true },
+    { name: "NVD", desc: "La base oficial de vulnerabilidades (CVE): busca fallas y su gravedad.", url: "https://nvd.nist.gov/", icon: "fa-bug", cat: "purple", shared: true, login: false },
+
+    // ---- APRENDIZAJE Y CTF ----
+    { name: "Hack The Box", desc: "Máquinas y retos de nivel real para poner a prueba lo que sabes.", url: "https://www.hackthebox.com/", icon: "fa-cube", cat: "aprender", login: true },
+    { name: "PortSwigger Academy", desc: "Laboratorios gratuitos de seguridad web: SQLi, XSS, CSRF y más.", url: "https://portswigger.net/web-security", icon: "fa-laptop-code", cat: "aprender", login: false },
+    { name: "OverTheWire", desc: "Wargames clásicos para practicar Linux, redes y explotación paso a paso.", url: "https://overthewire.org/wargames/", icon: "fa-gamepad", cat: "aprender", login: false },
+    { name: "pwn.college", desc: "Curso universitario gratuito de explotación binaria y pwn, con práctica.", url: "https://pwn.college/", icon: "fa-school", cat: "aprender", login: false },
+    { name: "TryHackMe", desc: "Aprendizaje práctico guiado, el mejor lugar para empezar desde cero.", url: "https://tryhackme.com/", icon: "fa-graduation-cap", cat: "aprender", login: true },
+    { name: "PicoCTF", desc: "La competencia CTF para aprender jugando, con retos de todos los niveles.", url: "https://picoctf.org/", icon: "fa-flag", cat: "aprender", login: false },
+    { name: "Root Me", desc: "Cientos de retos de hacking y CTF, con comunidad activa en español.", url: "https://www.root-me.org/", icon: "fa-trophy", cat: "aprender", login: true },
+    { name: "CryptoHack", desc: "Aprende criptografía resolviendo retos, de lo básico a lo avanzado.", url: "https://cryptohack.org/", icon: "fa-lock-open", cat: "aprender", login: false },
 ];
 
 const categories = [
     { id: "all", label: "Todas", icon: "fa-toolbox", title: "Todas las herramientas", sub: "Explora por equipo o usa el buscador. Las marcadas con \"Cuenta gratis\" solo piden crear una cuenta, sin pagar nada." },
     { id: "red", label: "Red Team", icon: "fa-bomb", title: "Red Team — Ataque", sub: "El lado ofensivo: reconoce, escanea y explota. Solo en entornos controlados y con autorización." },
     { id: "blue", label: "Blue Team", icon: "fa-shield-halved", title: "Blue Team — Defensa", sub: "El lado defensivo: analiza, detecta y protege. Lo que usa un analista SOC todos los días." },
-    { id: "purple", label: "Purple Team", icon: "fa-users", title: "Purple Team — Los dos lados", sub: "Herramientas que usan los tres equipos: sirven para atacar, para defender y para colaborar." }
+    { id: "purple", label: "Purple Team", icon: "fa-users", title: "Purple Team — Los dos lados", sub: "Herramientas que usan los tres equipos: sirven para atacar, para defender y para colaborar." },
+    { id: "aprender", label: "Aprender y CTF", icon: "fa-graduation-cap", title: "Aprendizaje y CTF", sub: "La teoría se queda corta: aquí practicas de verdad, con retos y máquinas." }
 ];
 
 let activeCat = "all";
