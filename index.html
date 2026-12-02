@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Extraño a mi ex — Herramientas online gratuitas de ciberseguridad ética: reconocimiento, escaneo web, análisis de malware y aprendizaje. Solo para fines educativos.">
+    <meta name="description" content="Extraño a mi ex — Herramientas online gratuitas de ciberseguridad ética: Red Team, Blue Team y Purple Team. Solo para fines educativos.">
     <title>Extraño a mi ex | Herramientas Online Gratuitas</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='18' y='72' font-size='60'%3E%E2%9D%A4%EF%B8%8F%E2%80%8D%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -261,6 +261,15 @@
         .badge.free { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); }
         .badge.account { background: rgba(255, 143, 163, 0.15); color: var(--pink); border: 1px solid rgba(255, 143, 163, 0.45); }
 
+        .team-note {
+            font-size: 0.85rem;
+            color: #c084fc;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         .tool-desc {
             flex-grow: 1;
             color: var(--muted);
@@ -344,11 +353,11 @@
 <div class="hero">
     <span class="bat">❤️‍🔥</span>
     <h1>Herramientas Online Gratuitas</h1>
-    <p>Todo el arsenal que necesitas para aprender hacking ético, sin instalar nada y sin pagar un peso. Reconocimiento, escaneo web, análisis de malware y práctica real, en un solo lugar.</p>
+    <p>Todo el arsenal que necesitas para aprender hacking ético, sin instalar nada y sin pagar un peso. Red Team, Blue Team y Purple Team, en un solo lugar.</p>
 
     <div class="stats">
-        <div class="stat"><b id="stat-tools">48</b><span>Herramientas</span></div>
-        <div class="stat"><b>6</b><span>Categorías</span></div>
+        <div class="stat"><b id="stat-tools">49</b><span>Herramientas</span></div>
+        <div class="stat"><b>3</b><span>Equipos</span></div>
         <div class="stat free"><b>100%</b><span>Gratuitas</span></div>
         <div class="stat free"><b>$0</b><span>De paga: ninguna</span></div>
     </div>
@@ -387,75 +396,67 @@
 // ==================== DATOS ====================
 // login: true = pide crear cuenta gratis (sin pagar). login: false = entra directo, gratis.
 const tools = [
-    // ---- RECONOCIMIENTO Y OSINT ----
-    { name: "Shodan", desc: "El buscador de internet: encuentra cámaras, servidores y dispositivos expuestos.", url: "https://www.shodan.io/", icon: "fa-radar", cat: "recon", login: true },
-    { name: "Censys", desc: "Busca hosts, certificados y servicios expuestos en todo internet.", url: "https://search.censys.io/", icon: "fa-magnifying-glass", cat: "recon", login: true },
-    { name: "crt.sh", desc: "Certificados SSL públicos de cualquier dominio: descubre sus subdominios.", url: "https://crt.sh/", icon: "fa-certificate", cat: "recon", login: false },
-    { name: "DNSDumpster", desc: "Mapa visual de subdominios, registros DNS y servidores de un dominio.", url: "https://dnsdumpster.com/", icon: "fa-sitemap", cat: "recon", login: false },
-    { name: "ViewDNS.info", desc: "Paquete completo: WHOIS, DNS, puertos, historial y más en un solo sitio.", url: "https://viewdns.info/", icon: "fa-globe", cat: "recon", login: false },
-    { name: "OSINT Framework", desc: "El directorio maestro de recursos OSINT, organizado por tipo de objetivo.", url: "https://osintframework.com/", icon: "fa-diagram-project", cat: "recon", login: false },
-    { name: "Epieos", desc: "Busca correos y teléfonos en la red: redes sociales, filtraciones y más.", url: "https://epieos.com/", icon: "fa-envelope-open-text", cat: "recon", login: false },
-    { name: "WhatsMyName", desc: "Verifica si un nombre de usuario existe en cientos de sitios y redes.", url: "https://whatsmyname.app/", icon: "fa-user-magnifying-glass", cat: "recon", login: false },
-    { name: "WHOIS Lookup", desc: "Consulta quién es el dueño de un dominio: registro, fechas y servidores.", url: "https://who.is/", icon: "fa-id-card", cat: "recon", login: false },
-    { name: "Yandex Imágenes", desc: "Búsqueda inversa de imágenes: sube una foto y encuentra dónde más aparece.", url: "https://yandex.com/images/search?rpt=imageview", icon: "fa-image", cat: "recon", login: false },
+    // ---- RED TEAM — ATAQUE ----
+    { name: "DNSDumpster", desc: "Mapa visual de subdominios, registros DNS y servidores de un dominio.", url: "https://dnsdumpster.com/", icon: "fa-sitemap", cat: "red", login: false },
+    { name: "ViewDNS.info", desc: "Paquete completo: WHOIS, DNS, puertos, historial y más en un solo sitio.", url: "https://viewdns.info/", icon: "fa-globe", cat: "red", login: false },
+    { name: "Epieos", desc: "Busca correos y teléfonos en la red: redes sociales, filtraciones y más.", url: "https://epieos.com/", icon: "fa-envelope-open-text", cat: "red", login: false },
+    { name: "WhatsMyName", desc: "Verifica si un nombre de usuario existe en cientos de sitios y redes.", url: "https://whatsmyname.app/", icon: "fa-user-magnifying-glass", cat: "red", login: false },
+    { name: "Yandex Imágenes", desc: "Búsqueda inversa de imágenes: sube una foto y encuentra dónde más aparece.", url: "https://yandex.com/images/search?rpt=imageview", icon: "fa-image", cat: "red", login: false },
+    { name: "Web Vulnerability Scanner", desc: "Escáner completo de vulnerabilidades web, con reporte detallado.", url: "https://pentest-tools.com/website-vulnerability-scanning/website-scanner", icon: "fa-spider", cat: "red", login: false },
+    { name: "SQL Injection Tester", desc: "Pruebas automáticas de SQL Injection contra un sitio web.", url: "https://pentest-tools.com/website-vulnerability-scanning/sql-injection-scanner-online", icon: "fa-database", cat: "red", login: false },
+    { name: "Exploit-DB", desc: "La base de datos pública de exploits y vulnerabilidades más conocida.", url: "https://www.exploit-db.com/", icon: "fa-bomb", cat: "red", login: false },
+    { name: "CrackStation", desc: "Busca hashes en su base de datos gigante y descubre la contraseña.", url: "https://crackstation.net/", icon: "fa-key", cat: "red", login: false },
+    { name: "Hack The Box", desc: "Máquinas y retos de nivel real para poner a prueba lo que sabes.", url: "https://www.hackthebox.com/", icon: "fa-cube", cat: "red", login: true },
+    { name: "PortSwigger Academy", desc: "Laboratorios gratuitos de seguridad web: SQLi, XSS, CSRF y más.", url: "https://portswigger.net/web-security", icon: "fa-laptop-code", cat: "red", login: false },
+    { name: "OverTheWire", desc: "Wargames clásicos para practicar Linux, redes y explotación paso a paso.", url: "https://overthewire.org/wargames/", icon: "fa-gamepad", cat: "red", login: false },
+    { name: "pwn.college", desc: "Curso universitario gratuito de explotación binaria y pwn, con práctica.", url: "https://pwn.college/", icon: "fa-school", cat: "red", login: false },
 
-    // ---- ESCANEO WEB ----
-    { name: "SSL Labs", desc: "El análisis más completo de la configuración SSL/TLS de un sitio web.", url: "https://www.ssllabs.com/ssltest/", icon: "fa-lock", cat: "web", login: false },
-    { name: "SecurityHeaders", desc: "Revisa las cabeceras de seguridad de un sitio y te dice qué le falta.", url: "https://securityheaders.com/", icon: "fa-shield-halved", cat: "web", login: false },
-    { name: "Mozilla Observatory", desc: "Puntaje de seguridad web: cabeceras, TLS, cookies y buenas prácticas.", url: "https://observatory.mozilla.org/", icon: "fa-gauge-high", cat: "web", login: false },
-    { name: "Web Vulnerability Scanner", desc: "Escáner completo de vulnerabilidades web, con reporte detallado.", url: "https://pentest-tools.com/website-vulnerability-scanning/website-scanner", icon: "fa-spider", cat: "web", login: false },
-    { name: "SQL Injection Tester", desc: "Pruebas automáticas de SQL Injection contra un sitio web.", url: "https://pentest-tools.com/website-vulnerability-scanning/sql-injection-scanner-online", icon: "fa-database", cat: "web", login: false },
-    { name: "Sucuri SiteCheck", desc: "Revisa si un sitio tiene malware, está en listas negras o fue hackeado.", url: "https://sitecheck.sucuri.net/", icon: "fa-bug-slash", cat: "web", login: false },
-    { name: "ImmuniWeb", desc: "Escaneo de seguridad web y cumplimiento, con reporte profesional.", url: "https://www.immuniweb.com/websec/", icon: "fa-file-shield", cat: "web", login: false },
-    { name: "Hardenize", desc: "Analiza la configuración de seguridad de un dominio: DNS, correo y web.", url: "https://www.hardenize.com/", icon: "fa-screwdriver-wrench", cat: "web", login: false },
+    // ---- BLUE TEAM — DEFENSA ----
+    { name: "SSL Labs", desc: "El análisis más completo de la configuración SSL/TLS de un sitio web.", url: "https://www.ssllabs.com/ssltest/", icon: "fa-lock", cat: "blue", login: false },
+    { name: "SecurityHeaders", desc: "Revisa las cabeceras de seguridad de un sitio y te dice qué le falta.", url: "https://securityheaders.com/", icon: "fa-shield-halved", cat: "blue", login: false },
+    { name: "Mozilla Observatory", desc: "Puntaje de seguridad web: cabeceras, TLS, cookies y buenas prácticas.", url: "https://observatory.mozilla.org/", icon: "fa-gauge-high", cat: "blue", login: false },
+    { name: "Sucuri SiteCheck", desc: "Revisa si un sitio tiene malware, está en listas negras o fue hackeado.", url: "https://sitecheck.sucuri.net/", icon: "fa-bug-slash", cat: "blue", login: false },
+    { name: "ImmuniWeb", desc: "Escaneo de seguridad web y cumplimiento, con reporte profesional.", url: "https://www.immuniweb.com/websec/", icon: "fa-file-shield", cat: "blue", login: false },
+    { name: "Hardenize", desc: "Analiza la configuración de seguridad de un dominio: DNS, correo y web.", url: "https://www.hardenize.com/", icon: "fa-screwdriver-wrench", cat: "blue", login: false },
+    { name: "MXToolbox", desc: "Diagnóstico de DNS, MX, blacklist y salud del correo de un dominio.", url: "https://mxtoolbox.com/", icon: "fa-toolbox", cat: "blue", login: false },
+    { name: "DNSChecker.org", desc: "Ve cómo se propaga el DNS de un dominio en servidores de todo el mundo.", url: "https://dnschecker.org/", icon: "fa-earth-americas", cat: "blue", login: false },
+    { name: "AbuseIPDB", desc: "Revisa si una IP ha sido reportada por abuso, spam o ataques.", url: "https://www.abuseipdb.com/", icon: "fa-triangle-exclamation", cat: "blue", login: false },
+    { name: "GreyNoise", desc: "Distingue el ruido de internet: qué IPs escanean por todas partes.", url: "https://viz.greynoise.io/", icon: "fa-wave-square", cat: "blue", login: true },
+    { name: "IPVoid", desc: "Reputación de una IP: listas negras, geolocalización y reportes.", url: "https://www.ipvoid.com/", icon: "fa-location-dot", cat: "blue", login: false },
+    { name: "DNSLeakTest", desc: "Comprueba si tu VPN o tu conexión está filtrando consultas DNS.", url: "https://www.dnsleaktest.com/", icon: "fa-eye-slash", cat: "blue", login: false },
+    { name: "VirusTotal", desc: "Analiza archivos, URLs y hashes con más de 70 antivirus a la vez.", url: "https://www.virustotal.com/gui/home/upload", icon: "fa-virus", cat: "blue", login: false },
+    { name: "URLScan.io", desc: "Análisis detallado de una URL: qué carga, a dónde conecta y si es phishing.", url: "https://urlscan.io/", icon: "fa-link", cat: "blue", login: false },
+    { name: "Hybrid Analysis", desc: "Sandbox gratuito: ejecuta un archivo sospechoso y ve qué hace.", url: "https://hybrid-analysis.com/", icon: "fa-flask-vial", cat: "blue", login: false },
+    { name: "Any.Run", desc: "Sandbox interactivo para practicar: corre malware en vivo y observa su comportamiento.", url: "https://any.run/", icon: "fa-play", cat: "blue", login: true },
+    { name: "MalwareBazaar", desc: "Base de datos pública de muestras de malware, con hashes y reportes.", url: "https://bazaar.abuse.ch/", icon: "fa-biohazard", cat: "blue", login: false },
+    { name: "URLhaus", desc: "Lista de URLs maliciosas: verifica si un enlace distribuye malware.", url: "https://urlhaus.abuse.ch/", icon: "fa-skull-crossbones", cat: "blue", login: false },
+    { name: "AlienVault OTX", desc: "Inteligencia de amenazas abierta: IPs, dominios y hashes maliciosos.", url: "https://otx.alienvault.com/", icon: "fa-brain", cat: "blue", login: true },
+    { name: "Have I Been Pwned", desc: "¿Tu correo apareció en alguna filtración de datos? Revísalo aquí.", url: "https://haveibeenpwned.com/", icon: "fa-eye", cat: "blue", login: false },
+    { name: "Mozilla Monitor", desc: "Te avisa si tu correo aparece en filtraciones nuevas, gratis.", url: "https://monitor.mozilla.org/", icon: "fa-bell", cat: "blue", login: true },
+    { name: "IntelX", desc: "Buscador de filtraciones, correos, dominios y datos expuestos en la red.", url: "https://intelx.io/", icon: "fa-database", cat: "blue", login: true },
 
-    // ---- RED Y DNS ----
-    { name: "Nmap Online", desc: "Escáner de puertos y servicios estilo Nmap, directo desde el navegador.", url: "https://pentest-tools.com/network-vulnerability-scanning/port-scanner-online-nmap", icon: "fa-network-wired", cat: "red", login: false },
-    { name: "MXToolbox", desc: "Diagnóstico de DNS, MX, blacklist y salud del correo de un dominio.", url: "https://mxtoolbox.com/", icon: "fa-toolbox", cat: "red", login: false },
-    { name: "DNSChecker.org", desc: "Ve cómo se propaga el DNS de un dominio en servidores de todo el mundo.", url: "https://dnschecker.org/", icon: "fa-earth-americas", cat: "red", login: false },
-    { name: "HackerTarget", desc: "Nmap, ping, traceroute, WHOIS y más herramientas de red online.", url: "https://hackertarget.com/", icon: "fa-terminal", cat: "red", login: false },
-    { name: "AbuseIPDB", desc: "Revisa si una IP ha sido reportada por abuso, spam o ataques.", url: "https://www.abuseipdb.com/", icon: "fa-triangle-exclamation", cat: "red", login: false },
-    { name: "GreyNoise", desc: "Distingue el ruido de internet: qué IPs escanean por todas partes.", url: "https://viz.greynoise.io/", icon: "fa-wave-square", cat: "red", login: true },
-    { name: "IPVoid", desc: "Reputación de una IP: listas negras, geolocalización y reportes.", url: "https://www.ipvoid.com/", icon: "fa-location-dot", cat: "red", login: false },
-    { name: "DNSLeakTest", desc: "Comprueba si tu VPN o tu conexión está filtrando consultas DNS.", url: "https://www.dnsleaktest.com/", icon: "fa-eye-slash", cat: "red", login: false },
-
-    // ---- MALWARE Y URLS ----
-    { name: "VirusTotal", desc: "Analiza archivos, URLs y hashes con más de 70 antivirus a la vez.", url: "https://www.virustotal.com/gui/home/upload", icon: "fa-virus", cat: "malware", login: false },
-    { name: "URLScan.io", desc: "Análisis detallado de una URL: qué carga, a dónde conecta y si es phishing.", url: "https://urlscan.io/", icon: "fa-link", cat: "malware", login: false },
-    { name: "Hybrid Analysis", desc: "Sandbox gratuito: ejecuta un archivo sospechoso y ve qué hace.", url: "https://hybrid-analysis.com/", icon: "fa-flask-vial", cat: "malware", login: false },
-    { name: "Any.Run", desc: "Sandbox interactivo para practicar: corre malware en vivo y observa su comportamiento.", url: "https://any.run/", icon: "fa-play", cat: "malware", login: true },
-    { name: "MalwareBazaar", desc: "Base de datos pública de muestras de malware, con hashes y reportes.", url: "https://bazaar.abuse.ch/", icon: "fa-biohazard", cat: "malware", login: false },
-    { name: "URLhaus", desc: "Lista de URLs maliciosas: verifica si un enlace distribuye malware.", url: "https://urlhaus.abuse.ch/", icon: "fa-skull-crossbones", cat: "malware", login: false },
-    { name: "AlienVault OTX", desc: "Inteligencia de amenazas abierta: IPs, dominios y hashes maliciosos.", url: "https://otx.alienvault.com/", icon: "fa-brain", cat: "malware", login: true },
-    { name: "Exploit-DB", desc: "La base de datos pública de exploits y vulnerabilidades más conocida.", url: "https://www.exploit-db.com/", icon: "fa-bomb", cat: "malware", login: false },
-
-    // ---- DATOS, HASHES Y CONTRASEÑAS ----
-    { name: "Have I Been Pwned", desc: "¿Tu correo apareció en alguna filtración de datos? Revísalo aquí.", url: "https://haveibeenpwned.com/", icon: "fa-eye", cat: "datos", login: false },
-    { name: "CrackStation", desc: "Busca hashes en su base de datos gigante y descubre la contraseña.", url: "https://crackstation.net/", icon: "fa-key", cat: "datos", login: false },
-    { name: "CyberChef", desc: "La navaja suiza: codifica, decodifica, hashea y analiza datos de todo tipo.", url: "https://gchq.github.io/CyberChef/", icon: "fa-wand-magic-sparkles", cat: "datos", login: false },
-    { name: "JWT.io", desc: "Decodifica y verifica tokens JWT al instante, sin instalar nada.", url: "https://jwt.io/", icon: "fa-fingerprint", cat: "datos", login: false },
-    { name: "Mozilla Monitor", desc: "Te avisa si tu correo aparece en filtraciones nuevas, gratis.", url: "https://monitor.mozilla.org/", icon: "fa-bell", cat: "datos", login: true },
-    { name: "IntelX", desc: "Buscador de filtraciones, correos, dominios y datos expuestos en la red.", url: "https://intelx.io/", icon: "fa-database", cat: "datos", login: true },
-
-    // ---- APRENDIZAJE Y CTF ----
-    { name: "TryHackMe", desc: "Aprendizaje práctico guiado, el mejor lugar para empezar desde cero.", url: "https://tryhackme.com/", icon: "fa-graduation-cap", cat: "aprender", login: true },
-    { name: "Hack The Box", desc: "Máquinas y retos de nivel real para poner a prueba lo que sabes.", url: "https://www.hackthebox.com/", icon: "fa-cube", cat: "aprender", login: true },
-    { name: "PortSwigger Academy", desc: "Laboratorios gratuitos de seguridad web: SQLi, XSS, CSRF y más.", url: "https://portswigger.net/web-security", icon: "fa-laptop-code", cat: "aprender", login: false },
-    { name: "PicoCTF", desc: "La competencia CTF para aprender jugando, con retos de todos los niveles.", url: "https://picoctf.org/", icon: "fa-flag", cat: "aprender", login: false },
-    { name: "OverTheWire", desc: "Wargames clásicos para practicar Linux, redes y explotación paso a paso.", url: "https://overthewire.org/wargames/", icon: "fa-gamepad", cat: "aprender", login: false },
-    { name: "Root Me", desc: "Cientos de retos de hacking y CTF, con comunidad activa en español.", url: "https://www.root-me.org/", icon: "fa-trophy", cat: "aprender", login: true },
-    { name: "CryptoHack", desc: "Aprende criptografía resolviendo retos, de lo básico a lo avanzado.", url: "https://cryptohack.org/", icon: "fa-lock-open", cat: "aprender", login: false },
-    { name: "pwn.college", desc: "Curso universitario gratuito de explotación binaria y pwn, con práctica.", url: "https://pwn.college/", icon: "fa-school", cat: "aprender", login: false }
+    // ---- PURPLE TEAM — LOS DOS LADOS ----
+    { name: "Shodan", desc: "El buscador de internet: encuentra cámaras, servidores y dispositivos expuestos.", url: "https://www.shodan.io/", icon: "fa-radar", cat: "purple", shared: true, login: true },
+    { name: "Censys", desc: "Busca hosts, certificados y servicios expuestos en todo internet.", url: "https://search.censys.io/", icon: "fa-magnifying-glass", cat: "purple", shared: true, login: true },
+    { name: "crt.sh", desc: "Certificados SSL públicos de cualquier dominio: descubre sus subdominios.", url: "https://crt.sh/", icon: "fa-certificate", cat: "purple", shared: true, login: false },
+    { name: "OSINT Framework", desc: "El directorio maestro de recursos OSINT, organizado por tipo de objetivo.", url: "https://osintframework.com/", icon: "fa-diagram-project", cat: "purple", shared: true, login: false },
+    { name: "WHOIS Lookup", desc: "Consulta quién es el dueño de un dominio: registro, fechas y servidores.", url: "https://who.is/", icon: "fa-id-card", cat: "purple", shared: true, login: false },
+    { name: "Nmap Online", desc: "Escáner de puertos y servicios estilo Nmap, directo desde el navegador.", url: "https://pentest-tools.com/network-vulnerability-scanning/port-scanner-online-nmap", icon: "fa-network-wired", cat: "purple", shared: true, login: false },
+    { name: "HackerTarget", desc: "Nmap, ping, traceroute, WHOIS y más herramientas de red online.", url: "https://hackertarget.com/", icon: "fa-terminal", cat: "purple", shared: true, login: false },
+    { name: "CyberChef", desc: "La navaja suiza: codifica, decodifica, hashea y analiza datos de todo tipo.", url: "https://gchq.github.io/CyberChef/", icon: "fa-wand-magic-sparkles", cat: "purple", shared: true, login: false },
+    { name: "JWT.io", desc: "Decodifica y verifica tokens JWT al instante, sin instalar nada.", url: "https://jwt.io/", icon: "fa-fingerprint", cat: "purple", shared: true, login: false },
+    { name: "TryHackMe", desc: "Aprendizaje práctico guiado, el mejor lugar para empezar desde cero.", url: "https://tryhackme.com/", icon: "fa-graduation-cap", cat: "purple", shared: true, login: true },
+    { name: "PicoCTF", desc: "La competencia CTF para aprender jugando, con retos de todos los niveles.", url: "https://picoctf.org/", icon: "fa-flag", cat: "purple", shared: true, login: false },
+    { name: "Root Me", desc: "Cientos de retos de hacking y CTF, con comunidad activa en español.", url: "https://www.root-me.org/", icon: "fa-trophy", cat: "purple", shared: true, login: true },
+    { name: "CryptoHack", desc: "Aprende criptografía resolviendo retos, de lo básico a lo avanzado.", url: "https://cryptohack.org/", icon: "fa-lock-open", cat: "purple", shared: true, login: false },
+    { name: "MITRE ATT&CK Navigator", desc: "El mapa de técnicas de ataque: marca las que ves y arma detecciones como un analista SOC.", url: "https://mitre-attack.github.io/attack-navigator/", icon: "fa-layer-group", cat: "purple", shared: true, login: false },
 ];
 
 const categories = [
-    { id: "all", label: "Todas", icon: "fa-toolbox", title: "Todas las herramientas", sub: "Explora por categoría o usa el buscador. Las marcadas con \"Cuenta gratis\" solo piden crear una cuenta, sin pagar nada." },
-    { id: "recon", label: "Recon y OSINT", icon: "fa-magnifying-glass", title: "Reconocimiento y OSINT", sub: "Conoce a tu objetivo antes de tocarlo: dominios, usuarios, certificados y más." },
-    { id: "web", label: "Escaneo Web", icon: "fa-globe", title: "Escaneo Web", sub: "Encuentra las fallas de un sitio web: SSL, cabeceras, SQLi y vulnerabilidades." },
-    { id: "red", label: "Red y DNS", icon: "fa-network-wired", title: "Red y DNS", sub: "Puertos, DNS, IPs y reputación: entiende la red antes de analizarla." },
-    { id: "malware", label: "Malware y URLs", icon: "fa-virus", title: "Análisis de Malware y URLs", sub: "Ese archivo o enlace huele mal: analízalo en un sandbox antes de abrirlo." },
-    { id: "datos", label: "Datos y Hashes", icon: "fa-key", title: "Datos, Hashes y Contraseñas", sub: "Filtraciones, hashes y codificación: verifica y protege la información." },
-    { id: "aprender", label: "Aprender y CTF", icon: "fa-graduation-cap", title: "Aprendizaje y CTF", sub: "La teoría se queda corta: aquí practicas de verdad, con retos y máquinas." }
+    { id: "all", label: "Todas", icon: "fa-toolbox", title: "Todas las herramientas", sub: "Explora por equipo o usa el buscador. Las marcadas con \"Cuenta gratis\" solo piden crear una cuenta, sin pagar nada." },
+    { id: "red", label: "Red Team", icon: "fa-bomb", title: "Red Team — Ataque", sub: "El lado ofensivo: reconoce, escanea y explota. Solo en entornos controlados y con autorización." },
+    { id: "blue", label: "Blue Team", icon: "fa-shield-halved", title: "Blue Team — Defensa", sub: "El lado defensivo: analiza, detecta y protege. Lo que usa un analista SOC todos los días." },
+    { id: "purple", label: "Purple Team", icon: "fa-users", title: "Purple Team — Los dos lados", sub: "Herramientas que usan los tres equipos: sirven para atacar, para defender y para colaborar." }
 ];
 
 let activeCat = "all";
@@ -494,6 +495,7 @@ function renderTools() {
                 <span class="badge ${item.login ? "account" : "free"}">${item.login ? "Cuenta gratis" : "Gratis"}</span>
             </div>
             <p class="tool-desc">${item.desc}</p>
+            ${item.shared ? `<p class="team-note"><i class="fas fa-users"></i>La pueden usar los tres equipos</p>` : ""}
             <a href="${item.url}" target="_blank" rel="noopener" class="btn">Acceder →</a>
         </div>
     `).join("");
