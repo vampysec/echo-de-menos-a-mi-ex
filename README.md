@@ -4,10 +4,11 @@ Directorio de herramientas online **100% gratuitas** de ciberseguridad ética, p
 
 ## Qué hay aquí
 
-- **49 herramientas** en 3 equipos:
+- **55 herramientas** en 3 equipos + aprendizaje:
   - 🔴 Red Team — Ataque
   - 🔵 Blue Team — Defensa
   - 🟣 Purple Team — Los dos lados (la pueden usar los tres equipos)
+  - 🎓 Aprender y CTF
 - **Buscador en vivo** y filtros por equipo.
 - **$0 de paga:** ninguna herramienta cuesta. Las marcadas con "Cuenta gratis" solo piden crear una cuenta, sin pagar nada.
 - **100% responsive:** se ve bien en celular, tablet y computadora.
